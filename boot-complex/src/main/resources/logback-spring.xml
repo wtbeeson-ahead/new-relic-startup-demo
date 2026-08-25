@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	
+	<!-- Property for log file location -->
+	<property name="LOG_FILE" value="${LOG_FILE:-logs/boot-complex-aspect.log}"/>
+	<property name="LOG_PATH" value="${LOG_PATH:-logs}"/>
+	
+	<!-- Console Appender -->
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+		</encoder>
+	</appender>
+	
+	<!-- Rolling File Appender for Aspect Logs -->
+	<appender name="ASPECT_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_FILE}</file>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+		</encoder>
+		
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<!-- Daily rollover -->
+			<fileNamePattern>${LOG_PATH}/boot-complex-aspect.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+			
+			<!-- Each file should be at most 10MB -->
+			<maxFileSize>10MB</maxFileSize>
+			
+			<!-- Keep 30 days worth of history -->
+			<maxHistory>30</maxHistory>
+			
+			<!-- Total size of all archive files, if total size > 1GB, oldest archives are deleted -->
+			<totalSizeCap>1GB</totalSizeCap>
+		</rollingPolicy>
+	</appender>
+	
+	<!-- Rolling File Appender for General Application Logs -->
+	<appender name="APP_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_PATH}/boot-complex-app.log</file>
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+		</encoder>
+		
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<fileNamePattern>${LOG_PATH}/boot-complex-app.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+			<maxFileSize>10MB</maxFileSize>
+			<maxHistory>30</maxHistory>
+			<totalSizeCap>1GB</totalSizeCap>
+		</rollingPolicy>
+	</appender>
+	
+	<!-- Async Appender for better performance -->
+	<appender name="ASYNC_ASPECT" class="ch.qos.logback.classic.AsyncAppender">
+		<queueSize>512</queueSize>
+		<discardingThreshold>0</discardingThreshold>
+		<appender-ref ref="ASPECT_FILE"/>
+	</appender>
+	
+	<appender name="ASYNC_APP" class="ch.qos.logback.classic.AsyncAppender">
+		<queueSize>512</queueSize>
+		<discardingThreshold>0</discardingThreshold>
+		<appender-ref ref="APP_FILE"/>
+	</appender>
+	
+	<!-- Logger for Aspect - separate from application logs -->
+	<logger name="com.ahead.newrelictest.complex.aspect" level="${ASPECT_LOG_LEVEL:-DEBUG}" additivity="false">
+		<appender-ref ref="CONSOLE"/>
+		<appender-ref ref="ASYNC_ASPECT"/>
+	</logger>
+	
+	<!-- Logger for application code -->
+	<logger name="com.ahead.newrelictest.complex" level="${APP_LOG_LEVEL:-INFO}" additivity="false">
+		<appender-ref ref="CONSOLE"/>
+		<appender-ref ref="ASYNC_APP"/>
+	</logger>
+	
+	<!-- Spring Framework logs -->
+	<logger name="org.springframework" level="INFO"/>
+	<logger name="org.springframework.web" level="INFO"/>
+	<logger name="org.springframework.security" level="INFO"/>
+	
+	<!-- Hibernate logs -->
+	<logger name="org.hibernate" level="WARN"/>
+	<logger name="org.hibernate.SQL" level="DEBUG"/>
+	<logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="TRACE"/>
+	
+	<!-- Root logger -->
+	<root level="${ROOT_LOG_LEVEL:-INFO}">
+		<appender-ref ref="CONSOLE"/>
+		<appender-ref ref="ASYNC_APP"/>
+	</root>
+	
+</configuration>

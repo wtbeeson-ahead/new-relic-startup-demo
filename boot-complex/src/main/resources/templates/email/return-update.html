@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Return Request Update</title>
+</head>
+<body>
+<h1>Return request <span th:text="'#' + ${returnRequestId}"></span> update</h1>
+<p>Order: <span th:text="'#' + ${orderId}"></span></p>
+<p>Status: <strong th:text="${status}"></strong></p>
+</body>
+</html>

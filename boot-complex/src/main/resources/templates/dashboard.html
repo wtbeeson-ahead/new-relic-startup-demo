@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>boot-complex dashboard</title>
+</head>
+<body>
+<h1>boot-complex Dashboard</h1>
+
+<h2>Categories</h2>
+<ul>
+    <li th:each="category : ${categories}" th:text="${category.name}"></li>
+</ul>
+
+<h2>Products</h2>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+    </tr>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.price}"></td>
+        <td th:text="${product.stockQuantity}"></td>
+    </tr>
+</table>
+
+<h2>Orders</h2>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Status</th>
+        <th>Placed At</th>
+    </tr>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.status}"></td>
+        <td th:text="${order.placedAt}"></td>
+    </tr>
+</table>
+
+<h2>Sales Report (Last 30 Days)</h2>
+<p>
+    Total Revenue: <span th:text="${salesReport.totalRevenue}"></span> |
+    Total Orders: <span th:text="${salesReport.totalOrders}"></span> |
+    Average Order Value: <span th:text="${salesReport.averageOrderValue}"></span>
+</p>
+<p>
+    <a th:href="@{/api/reports/sales/export/excel(start=${salesReport.periodStart},end=${salesReport.periodEnd})}">Export Excel</a>
+    |
+    <a th:href="@{/api/reports/sales/export/pdf(start=${salesReport.periodStart},end=${salesReport.periodEnd})}">Export PDF</a>
+</p>
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Revenue</th>
+        <th>Order Count</th>
+    </tr>
+    <tr th:each="point : ${salesReport.revenueByDay}">
+        <td th:text="${point.date}"></td>
+        <td th:text="${point.revenue}"></td>
+        <td th:text="${point.orderCount}"></td>
+    </tr>
+</table>
+
+<h2>Bestsellers (Last 30 Days)</h2>
+<table border="1">
+    <tr>
+        <th>Product</th>
+        <th>Units Sold</th>
+        <th>Revenue</th>
+    </tr>
+    <tr th:each="bestseller : ${bestsellers}">
+        <td th:text="${bestseller.productName}"></td>
+        <td th:text="${bestseller.unitsSold}"></td>
+        <td th:text="${bestseller.revenue}"></td>
+    </tr>
+</table>
+
+<h2>Customer Segmentation</h2>
+<table border="1">
+    <tr>
+        <th>Tier</th>
+        <th>Customer Count</th>
+        <th>Total Lifetime Value</th>
+        <th>Average Lifetime Value</th>
+    </tr>
+    <tr th:each="segment : ${customerSegments}">
+        <td th:text="${segment.tier}"></td>
+        <td th:text="${segment.customerCount}"></td>
+        <td th:text="${segment.totalLifetimeValue}"></td>
+        <td th:text="${segment.averageLifetimeValue}"></td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# Template rendered by deploy/benchmark.sh via envsubst.
+# Required env vars at render time: POD_NAME, NEW_RELIC_ENABLED
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ${POD_NAME}
+  namespace: nr-bench
+  labels:
+    app: boot-small
+    new-relic-enabled: "${NEW_RELIC_ENABLED}"
+spec:
+  restartPolicy: Never
+  containers:
+    - name: boot-small
+      image: boot-small:bench
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 8080
+      env:
+        - name: NEW_RELIC_ENABLED
+          value: "${NEW_RELIC_ENABLED}"
+        - name: NEW_RELIC_LICENSE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: newrelic-license
+              key: license-key
+        - name: NEW_RELIC_APP_NAME
+          value: "boot-small-${NEW_RELIC_ENABLED}"
+      # boot-small does not include Spring Boot Actuator, so readiness is
+      # checked with a raw TCP probe against the app port instead of an
+      # HTTP health endpoint.
+      # No livenessProbe: with restartPolicy: Never, a premature liveness
+      # failure during the (sometimes 30s+) JVM/Spring startup window would
+      # kill the pod mid-benchmark instead of restarting it.
+      readinessProbe:
+        tcpSocket:
+          port: 8080
+        initialDelaySeconds: 0
+        periodSeconds: 1
+        failureThreshold: 120

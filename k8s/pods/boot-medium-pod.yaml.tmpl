@@ -1,0 +1,38 @@
+# Template rendered by deploy/benchmark.sh via envsubst.
+# Required env vars at render time: POD_NAME, NEW_RELIC_ENABLED
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ${POD_NAME}
+  namespace: nr-bench
+  labels:
+    app: boot-medium
+    new-relic-enabled: "${NEW_RELIC_ENABLED}"
+spec:
+  restartPolicy: Never
+  containers:
+    - name: boot-medium
+      image: boot-medium:bench
+      imagePullPolicy: Never
+      ports:
+        - containerPort: 8080
+      env:
+        - name: NEW_RELIC_ENABLED
+          value: "${NEW_RELIC_ENABLED}"
+        - name: NEW_RELIC_LICENSE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: newrelic-license
+              key: license-key
+        - name: NEW_RELIC_APP_NAME
+          value: "boot-medium-${NEW_RELIC_ENABLED}"
+      # No livenessProbe: with restartPolicy: Never, a premature liveness
+      # failure during the (sometimes 30s+) JVM/Spring startup window would
+      # kill the pod mid-benchmark instead of restarting it.
+      readinessProbe:
+        httpGet:
+          path: /actuator/health
+          port: 8080
+        initialDelaySeconds: 0
+        periodSeconds: 1
+        failureThreshold: 120

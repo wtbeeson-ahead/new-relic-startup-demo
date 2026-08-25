@@ -1,0 +1,9 @@
+**/target
+**/logs
+**/.mvn/wrapper/maven-wrapper.jar
+.git
+.gitignore
+plans
+deploy/results
+*.md
+.env

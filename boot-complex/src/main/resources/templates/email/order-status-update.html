@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Status Update</title>
+</head>
+<body>
+<h1>Your order <span th:text="'#' + ${orderId}"></span> status has changed</h1>
+<p>New status: <strong th:text="${status}"></strong></p>
+<p th:if="${note}" th:text="${note}"></p>
+</body>
+</html>

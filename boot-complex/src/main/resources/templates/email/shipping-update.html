@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Shipping Update</title>
+</head>
+<body>
+<h1>Your order <span th:text="'#' + ${orderId}"></span> has shipped!</h1>
+<p>Carrier: <span th:text="${carrier}"></span></p>
+<p>Tracking number: <strong th:text="${trackingNumber}"></strong></p>
+<p th:if="${estimatedDeliveryAt}">Estimated delivery: <span th:text="${estimatedDeliveryAt}"></span></p>
+</body>
+</html>

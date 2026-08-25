@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Confirmation</title>
+</head>
+<body>
+<h1>Your order <span th:text="'#' + ${orderId}"></span> has been delivered!</h1>
+<p>Tracking number: <span th:text="${trackingNumber}"></span></p>
+<p>We hope you enjoy your purchase. If you have any issues, you can request a return from your order history.</p>
+</body>
+</html>

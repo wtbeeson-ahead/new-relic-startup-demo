@@ -1,0 +1,24 @@
+package com.ahead.newrelictest.medium.entity;
+
+public enum Language {
+	ENGLISH,
+	SPANISH,
+	FRENCH,
+	GERMAN,
+	ITALIAN,
+	PORTUGUESE,
+	RUSSIAN,
+	CHINESE,
+	JAPANESE,
+	KOREAN,
+	ARABIC,
+	HINDI,
+	DUTCH,
+	SWEDISH,
+	NORWEGIAN,
+	DANISH,
+	POLISH,
+	TURKISH,
+	GREEK,
+	HEBREW
+}
